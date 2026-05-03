@@ -1,4 +1,3 @@
-#include <bits/stdc++.h>
-using namespace std;
 
-#define ll long long
+        cout<<gray_code(i)<<"\n";
+    }

@@ -3,23 +3,19 @@ using namespace std;
 
 #define ll long long
 
-void solve (int n, vector<string>& ans, string s) {
-    if (s.size() == n) {
-        ans.push_back(s);
-        return;
-    }
-    solve(n, ans, s+'0');
-    solve(n, ans, s+'1');
+string gray_code(int num) {
+    num = num ^ (num >> 1);
+    bitset<16> binary(num);
+    string str = binary.to_string();
+    return str;
 }
 
 int main () {
     ios::sync_with_stdio(false); cin.tie(0);
     int n; cin>>n;
-    vector<string> ans;
-    solve(n, ans, "");
-    for(string s : ans){
-        cout<<s<<"\n";
+    for (int i = 0; i < (1<<n);i++){
+        cout<<gray_code(i).substr(16-n, n)<<"\n";
     }
-
+    
     return 0;
 }
